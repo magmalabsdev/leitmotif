@@ -1,0 +1,38 @@
+{
+  "name": "leitmotif",
+  "version": "0.1.0",
+  "description": "An all-in-one chiptune music production app",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/magmalabsdev/leitmotif/issues"
+  },
+  "homepage": "https://github.com/magmalabsdev/leitmotif#readme",
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@tonejs/midi": "^2.0.28",
+    "immer": "^11.1.8",
+    "nanoid": "^5.1.16",
+    "pitchy": "^4.1.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "soundtouchjs": "^0.3.0",
+    "tone": "^15.1.22",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "puppeteer-core": "^25.2.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.0"
+  }
+}
