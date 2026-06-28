@@ -1,4 +1,4 @@
-# leitmotif
+![leitmotif](public/banner.png)
 
 An all-in-one, browser-based **chiptune music production app**. Compose
 instrument-agnostic note patterns ("beats") in an Online-Sequencer-style piano

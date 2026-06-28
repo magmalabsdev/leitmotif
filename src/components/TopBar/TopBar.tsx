@@ -63,7 +63,7 @@ export function TopBar() {
   return (
     <div className="topbar">
       <div className="brand">
-        leit<span>motif</span>
+        <img src="/banner.png" alt="leitmotif" className="brand-banner" />
       </div>
 
       <div className="group">

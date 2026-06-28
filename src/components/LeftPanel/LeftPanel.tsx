@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useStore } from "../../state/store";
 import { MUSICAL_KEYS, SCALES } from "../../utils/music";
 import { exportWav, exportMp3, exportMidi } from "../../audio/export";
+import { parseMidiFile } from "../../audio/midiImport";
 import { serializeProject, deserializeProject } from "../../state/projectIO";
 
 export function LeftPanel() {
@@ -13,10 +14,12 @@ export function LeftPanel() {
   const setMasterVolume = useStore((s) => s.setMasterVolume);
   const renameProject = useStore((s) => s.renameProject);
   const loadProject = useStore((s) => s.loadProject);
+  const importMidi = useStore((s) => s.importMidi);
   const initAudio = useStore((s) => s.initAudio);
 
   const [busy, setBusy] = useState<string | null>(null);
   const loadRef = useRef<HTMLInputElement>(null);
+  const midiRef = useRef<HTMLInputElement>(null);
 
   const runExport = async (kind: "wav" | "mp3" | "midi") => {
     setBusy(kind);
@@ -51,6 +54,20 @@ export function LeftPanel() {
       loadProject(loaded);
     } catch (err) {
       alert(`Could not load project: ${(err as Error).message}`);
+    }
+  };
+
+  const onImportMidi = async (file: File) => {
+    await initAudio();
+    try {
+      const data = await parseMidiFile(file);
+      if (data.tracks.length === 0) {
+        alert("That MIDI file has no notes to import.");
+        return;
+      }
+      importMidi(data);
+    } catch (err) {
+      alert(`Could not import MIDI: ${(err as Error).message}`);
     }
   };
 
@@ -173,6 +190,20 @@ export function LeftPanel() {
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) void onLoad(f);
+              e.target.value = "";
+            }}
+          />
+        </div>
+        <div className="btn-row">
+          <button onClick={() => midiRef.current?.click()}>Import MIDI…</button>
+          <input
+            ref={midiRef}
+            type="file"
+            accept=".mid,.midi,audio/midi"
+            style={{ display: "none" }}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void onImportMidi(f);
               e.target.value = "";
             }}
           />

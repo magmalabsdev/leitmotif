@@ -17,6 +17,7 @@ import {
 } from "../audio/instruments";
 import { createEffect } from "../audio/effects";
 import { id } from "../utils/id";
+import type { ImportedMidi } from "../audio/midiImport";
 
 export type EditScope = "this" | "all";
 
@@ -52,6 +53,7 @@ interface Actions {
   setMasterVolume: (db: number) => void;
   renameProject: (name: string) => void;
   loadProject: (project: Project) => void;
+  importMidi: (data: ImportedMidi) => void;
 
   // transport
   play: () => Promise<void>;
@@ -223,6 +225,27 @@ export const useStore = create<StoreState>()(
       engine.syncInstruments(project.instruments);
       engine.setBpm(project.bpm);
       engine.setMasterVolume(project.masterVolume);
+    },
+    importMidi: (data) => {
+      set((s) => {
+        s.project.bpm = data.bpm;
+        s.project.timeSignature = data.timeSignature;
+        s.project.instruments.push(...data.instruments);
+        s.project.tracks.push(...data.tracks);
+        s.project.patterns.push(...data.patterns);
+        s.project.clips.push(...data.clips);
+        if (data.tracks[0]) {
+          s.selectedTrackId = data.tracks[0].id;
+          s.selectedInstrumentId = data.tracks[0].instrumentId;
+          s.previewInstrumentId = data.tracks[0].instrumentId;
+        }
+        if (data.patterns[0]) {
+          s.activePatternId = data.patterns[0].id;
+          s.activeClipId = data.clips[0]?.id ?? null;
+        }
+      });
+      engine.setBpm(data.bpm);
+      engine.syncInstruments(get().project.instruments);
     },
 
     play: async () => {

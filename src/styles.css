@@ -7,8 +7,8 @@
   --line-soft: #262b36;
   --text: #e6e9ef;
   --text-dim: #8b93a7;
-  --accent: #4f8cff;
-  --accent-2: #ff7ad9;
+  --accent: #8342d6;
+  --accent-2: #c8abed;
   --danger: #ff5d5d;
   --ok: #36c98d;
   --row-h: 16px;
@@ -58,7 +58,7 @@ button.primary {
   color: #fff;
 }
 button.primary:hover {
-  background: #6a9dff;
+  background: #a779e2;
 }
 button.toggle-on {
   background: var(--accent);
@@ -139,14 +139,14 @@ input[type="range"] {
   border-bottom: 1px solid var(--line);
 }
 .topbar .brand {
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: var(--accent);
-  font-size: 15px;
+  display: flex;
+  align-items: center;
   margin-right: 4px;
 }
-.topbar .brand span {
-  color: var(--accent-2);
+.topbar .brand-banner {
+  height: 32px;
+  width: auto;
+  display: block;
 }
 .topbar .group {
   display: flex;
